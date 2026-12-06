@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "607882214808",
+    "project_id": "watheera-83aa5",
+    "storage_bucket": "watheera-83aa5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:607882214808:android:6e3adc7034193374fcbfed",
+        "android_client_info": {
+          "package_name": "com.example.watheera"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBa1eybCTh_JS6uTHznjmIDWuPJB0_wP0Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
