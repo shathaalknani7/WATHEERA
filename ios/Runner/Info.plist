@@ -70,5 +70,17 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- Firebase phone sign-in (reCAPTCHA fallback): encoded iOS app ID -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>app-1-607882214808-ios-a3a261e531ddd6d6fcbfed</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
