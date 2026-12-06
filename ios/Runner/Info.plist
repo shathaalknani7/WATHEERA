@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>WATHEERA uses your location to record your trip route and speed.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>WATHEERA uses motion sensors to detect harsh braking and acceleration.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
