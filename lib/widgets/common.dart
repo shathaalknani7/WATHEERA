@@ -20,14 +20,18 @@ class LangBuilder extends StatelessWidget {
 class LanguageButton extends StatelessWidget {
   const LanguageButton({super.key});
 
+  // Listens to the language itself: screens build it with `const`, and a
+  // const widget is not rebuilt when its parent rebuilds.
   @override
   Widget build(BuildContext context) {
     final app = AppState.instance;
-    return TextButton.icon(
-      onPressed: app.toggleLanguage,
-      icon: const Icon(Icons.language, color: AppColors.primary),
-      label: Text(app.t('language'),
-          style: const TextStyle(color: AppColors.primary)),
+    return LangBuilder(
+      builder: (context) => TextButton.icon(
+        onPressed: app.toggleLanguage,
+        icon: const Icon(Icons.language, color: AppColors.primary),
+        label: Text(app.t('language'),
+            style: const TextStyle(color: AppColors.primary)),
+      ),
     );
   }
 }
@@ -39,7 +43,8 @@ class BrandHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppState.instance;
-    return Column(
+    // Listens to the language itself (built with `const` on the login screen).
+    return LangBuilder(builder: (context) => Column(
       children: [
         const Icon(Icons.shield_outlined, size: 64, color: AppColors.primary),
         const SizedBox(height: 8),
@@ -52,7 +57,7 @@ class BrandHeader extends StatelessWidget {
         Text(app.t('tagline'),
             style: TextStyle(fontSize: 15, color: Colors.grey.shade700)),
       ],
-    );
+    ));
   }
 }
 
