@@ -2,15 +2,17 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
+import 'firebase_options.dart';
 import 'models/watheera_models.dart';
 import 'screens/login_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    // Reads google-services.json (Android) / GoogleService-Info.plist (iOS)
-    // created by `flutterfire configure`.
-    await Firebase.initializeApp();
+    // Project watheera-83aa5: settings for Android and iOS (firebase_options.dart).
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     AppState.instance.firebaseReady = true;
   } catch (_) {
     // The app still opens; sign-up shows a message until Firebase is set up.
