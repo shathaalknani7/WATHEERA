@@ -6,7 +6,9 @@ import '../models/watheera_models.dart';
 /// (FR-04, NFR-01, NFR-07, PB-04). Everything here works without internet:
 /// the sound is bundled with the app and the messages are in the code.
 class AlertService {
-  final AudioPlayer _player = AudioPlayer();
+  // Created on the first alert, not at app start, so screens and widget
+  // tests that never play a sound do not touch the audio plugin.
+  late final AudioPlayer _player = AudioPlayer();
   DrivingEvent? _lastAlertedEvent;
 
   Future<Alert?> issueAlert(DrivingEvent e, User user) async {
