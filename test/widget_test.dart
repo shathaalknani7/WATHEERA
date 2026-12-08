@@ -7,7 +7,8 @@ import 'package:watheera/main.dart';
 void main() {
   testWidgets('App opens on the login screen and switches language',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const WatheeraApp());
+    // The splash animation is skipped so the test opens on the login screen.
+    await tester.pumpWidget(const WatheeraApp(showSplash: false));
 
     expect(find.text('وثيرة'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);

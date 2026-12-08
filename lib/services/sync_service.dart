@@ -97,6 +97,22 @@ class SyncService {
   /// the phone (NFR-05).
   static Map<String, dynamic> tripToMap(Trip trip) {
     final score = trip.calculateScore(BehaviorClass.normal);
+    // Speed figures for the trip details screen (chart, top and average).
+    final speeds = [
+      for (final r in trip.readings)
+        if (r.gpsAvailable) r.speedKmh,
+    ];
+    double maxSpeed = 0;
+    double movingSum = 0;
+    int moving = 0;
+    for (final v in speeds) {
+      if (v > maxSpeed) maxSpeed = v;
+      if (v > 3) {
+        movingSum += v;
+        moving++;
+      }
+    }
+    final sampleStep = (speeds.length / 60).ceil();
     return {
       'trip_id': trip.tripId,
       'user_id': trip.userId,
@@ -111,6 +127,25 @@ class SyncService {
       'speeding_count': score.speedingCount,
       'harsh_braking_count': score.harshBrakingCount,
       'aggressive_accel_count': score.aggressiveAccelCount,
+      'max_speed_kmh': maxSpeed.round(),
+      'avg_speed_kmh': moving == 0 ? 0 : (movingSum / moving).round(),
+      // About 60 points for the speed chart.
+      'speed_samples': [
+        for (int i = 0;
+            i < speeds.length;
+            i += sampleStep < 1 ? 1 : sampleStep)
+          speeds[i].round(),
+      ],
+      // Where each risky event happened, for the dots on the route.
+      'event_points': [
+        for (final e in trip.events)
+          if (e.location != null)
+            {
+              'type': e.type.name,
+              'latitude': e.location!.latitude,
+              'longitude': e.location!.longitude,
+            },
+      ],
       // At most ~500 points, to stay well under the Firestore document limit.
       'route': [
         for (int i = 0; i < trip.route.length; i += _routeStep(trip))

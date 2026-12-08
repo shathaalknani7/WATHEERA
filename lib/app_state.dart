@@ -24,6 +24,9 @@ class AppState {
   final ValueNotifier<Language> language = ValueNotifier(Language.arabic);
   User? currentUser;
 
+  /// Profile setting: start a trip by itself above driving speed (UC-03).
+  bool autoStartOn = true;
+
   // Registration data kept between the register, consent and OTP screens.
   String pendingName = '';
   String pendingMobile = '';
@@ -31,18 +34,53 @@ class AppState {
 
   String t(String key) => S.of(key, language.value);
 
+  bool get isArabic => language.value == Language.arabic;
+
   void toggleLanguage() {
-    language.value =
-        language.value == Language.arabic ? Language.english : Language.arabic;
-    currentUser?.setLanguage(language.value);
+    setLanguage(
+        language.value == Language.arabic ? Language.english : Language.arabic);
+  }
+
+  void setLanguage(Language lang) {
+    language.value = lang;
+    currentUser?.setLanguage(lang);
   }
 }
 
-/// Colors taken from the report (Chapter 4 and 5 tables).
+/// Design tokens of the WATHEERA look (deep emerald, ink and gold).
 class AppColors {
-  static const primary = Color(0xFF1F6E5E);
-  static const dark = Color(0xFF0E4F48);
-  static const light = Color(0xFFE8F2EF);
-  static const alert = Color(0xFFC62828);
-  static const warning = Color(0xFFF2A93B);
+  // Brand
+  static const primary = Color(0xFF0E4F48); // deep emerald
+  static const mid = Color(0xFF1F6E5E);
+  static const dark = Color(0xFF08332E);
+  static const light = Color(0xFFE6F0ED);
+  static const gold = Color(0xFFC9A24A);
+  static const goldSoft = Color(0xFFF1D58E);
+
+  // Neutrals
+  static const ink = Color(0xFF0B1412); // headers, stats strips
+  static const inkSoft = Color(0xFF0F1C19);
+  static const road = Color(0xFF17221F);
+  static const ground = Color(0xFFF2F4F3); // screen background
+  static const field = Color(0xFFF3F6F5);
+  static const line = Color(0xFFE3EAE8);
+  static const text = Color(0xFF0B1412);
+  static const muted = Color(0xFF5B6B66);
+  static const mint = Color(0xFFA9C4BC); // text on dark
+
+  // Status
+  static const alert = Color(0xFFB3261E);
+  static const danger = Color(0xFFE5484D);
+  static const dangerSoft = Color(0xFFFF8A8E);
+  static const warning = Color(0xFFF0B43C);
+  static const success = Color(0xFF1FA35B);
+  static const successBright = Color(0xFF3DDC84);
+  static const blue = Color(0xFF2D6CDF);
+
+  /// Green for safe, amber for attention, red for risky.
+  static Color forScore(int score) {
+    if (score >= 80) return success;
+    if (score >= 50) return warning;
+    return danger;
+  }
 }

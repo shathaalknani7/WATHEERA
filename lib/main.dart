@@ -5,6 +5,7 @@ import 'app_state.dart';
 import 'firebase_options.dart';
 import 'models/watheera_models.dart';
 import 'screens/login_screen.dart';
+import 'screens/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +23,84 @@ Future<void> main() async {
 }
 
 class WatheeraApp extends StatelessWidget {
-  const WatheeraApp({super.key});
+  /// The animated splash runs on app start; tests open the login directly.
+  final bool showSplash;
+  const WatheeraApp({super.key, this.showSplash = true});
+
+  static const font = 'IBMPlexArabic';
+
+  ThemeData _theme() {
+    final base = ThemeData(
+      fontFamily: font,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        primary: AppColors.primary,
+        secondary: AppColors.gold,
+        error: AppColors.alert,
+        surface: Colors.white,
+      ),
+      scaffoldBackgroundColor: AppColors.ground,
+    );
+    return base.copyWith(
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.ground,
+        foregroundColor: AppColors.text,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: TextStyle(
+            fontFamily: font,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            color: AppColors.text),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.field,
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+        labelStyle: const TextStyle(color: AppColors.muted),
+        floatingLabelStyle: const TextStyle(color: AppColors.primary),
+        prefixIconColor: AppColors.muted,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.line, width: 1.5),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.line, width: 1.5),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: const Color(0xFFB7C6C1),
+          disabledForegroundColor: Colors.white,
+          minimumSize: const Size.fromHeight(58),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18)),
+          textStyle: const TextStyle(
+              fontFamily: font, fontSize: 17, fontWeight: FontWeight.w700),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          textStyle: const TextStyle(
+              fontFamily: font, fontSize: 15, fontWeight: FontWeight.w600),
+        ),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,36 +109,14 @@ class WatheeraApp extends StatelessWidget {
       builder: (context, lang, _) => MaterialApp(
         title: 'WATHEERA',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-          scaffoldBackgroundColor: Colors.white,
-          inputDecorationTheme: InputDecorationTheme(
-            filled: true,
-            fillColor: AppColors.light,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none,
-            ),
-          ),
-          elevatedButtonTheme: ElevatedButtonThemeData(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
-              textStyle:
-                  const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-          ),
-        ),
+        theme: _theme(),
         // Arabic screens read right to left (NFR-07).
         builder: (context, child) => Directionality(
           textDirection:
               lang == Language.arabic ? TextDirection.rtl : TextDirection.ltr,
           child: child!,
         ),
-        home: const LoginScreen(),
+        home: showSplash ? const SplashScreen() : const LoginScreen(),
       ),
     );
   }
